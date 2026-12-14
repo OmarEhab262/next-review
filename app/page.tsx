@@ -8,9 +8,10 @@ export default function Home() {
           Welcome to NextApp
         </h1>
         <p className="text-blue-100 text-lg max-w-2xl mx-auto mb-8">
-          A sleek, modern web application built with Next.js App Router and Tailwind CSS. Explore our pages to see nice styles and layouts!
+          A sleek, modern web application built with Next.js App Router and
+          Tailwind CSS. Explore our pages to see nice styles and layouts!
         </p>
-        <div className="flex justify-center gap-4">
+        <div className="flex justify-center gap-4 flex-wrap">
           <Link
             href="/products"
             className="bg-white text-blue-600 font-semibold px-6 py-3 rounded-lg shadow hover:bg-blue-50 transition-colors"
@@ -31,9 +32,12 @@ export default function Home() {
           <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center font-bold text-xl mb-4">
             ⚡
           </div>
-          <h2 className="text-xl font-bold mb-2 text-gray-900">Fast Performance</h2>
+          <h2 className="text-xl font-bold mb-2 text-gray-900">
+            Fast Performance
+          </h2>
           <p className="text-gray-600">
-            Built using Next.js App Router, leveraging Server Components for maximum speed and efficiency.
+            Built using Next.js App Router, leveraging Server Components for
+            maximum speed and efficiency.
           </p>
         </div>
 
@@ -41,9 +45,12 @@ export default function Home() {
           <div className="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center font-bold text-xl mb-4">
             🎨
           </div>
-          <h2 className="text-xl font-bold mb-2 text-gray-900">Beautiful Styling</h2>
+          <h2 className="text-xl font-bold mb-2 text-gray-900">
+            Beautiful Styling
+          </h2>
           <p className="text-gray-600">
-            Styled with Tailwind CSS for clean, responsive, modern, and accessible design out of the box.
+            Styled with Tailwind CSS for clean, responsive, modern, and
+            accessible design out of the box.
           </p>
         </div>
 
@@ -51,9 +58,12 @@ export default function Home() {
           <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center font-bold text-xl mb-4">
             📁
           </div>
-          <h2 className="text-xl font-bold mb-2 text-gray-900">Clean Architecture</h2>
+          <h2 className="text-xl font-bold mb-2 text-gray-900">
+            Clean Architecture
+          </h2>
           <p className="text-gray-600">
-            Organized folder structure making it extremely easy to add pages and expand functionality.
+            Organized folder structure making it extremely easy to add pages and
+            expand functionality.
           </p>
         </div>
       </section>

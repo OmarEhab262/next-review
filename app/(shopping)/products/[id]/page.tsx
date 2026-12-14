@@ -64,21 +64,33 @@ async function ProductData({ id }: { id: string }) {
 
         <p className="text-gray-600 mb-6">{product.description}</p>
 
-        <div className="flex justify-between items-baseline mb-4">
-          <div className="flex gap-4">
-            <button className="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div className="flex gap-3 flex-wrap">
+            <button className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
               Add to Cart
             </button>
-
-            <button className="border border-gray-300 text-gray-700 px-6 py-2 rounded-lg font-semibold">
+            <button className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
               Share
             </button>
           </div>
 
-          <span className="text-2xl font-bold text-blue-600">
-            <span className="font-normal text-green-500">$</span>
-            {product.price.toFixed(2)}
-          </span>
+          <div className="flex flex-col sm:items-end gap-1">
+            {product.discountPercentage && product.discountPercentage > 0 && (
+              <span className="text-lg text-gray-400 line-through">
+                ${product.price.toFixed(2)}
+              </span>
+            )}
+            <div className="flex items-baseline gap-2">
+              <span className="text-3xl font-bold text-gray-900">
+                ${product.price.toFixed(2)}
+              </span>
+              {product.discountPercentage && product.discountPercentage > 0 && (
+                <span className="text-lg font-semibold text-green-600 bg-green-50 px-3 py-1 rounded-full">
+                  -{product.discountPercentage}%
+                </span>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </>
