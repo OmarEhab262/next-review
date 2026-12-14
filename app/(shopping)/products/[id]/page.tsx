@@ -30,6 +30,10 @@ export async function generateStaticParams() {
 
   const result = await response.json();
 
+  if (!Array.isArray(result.products)) {
+    throw new Error("Invalid products response");
+  }
+
   return result.products.map((product: IProduct) => ({
     id: String(product.id),
   }));
@@ -39,23 +43,23 @@ export async function generateMetadata({ params }: IProducts) {
   const { id } = await params;
   const product = await getProduct(id);
 
-  const images = Array.isArray(product?.images)
+  const images = Array.isArray(product.images)
     ? product.images.slice(0, 3)
     : [];
 
   return {
-    title: `Product Details - ${product?.title || `Product ${id}`}`,
-    description: product?.description || "Product details",
+    title: `Product Details - ${product.title || `Product ${id}`}`,
+    description: product.description || "Product details",
     openGraph: {
-      title: `Product Details - ${product?.title || `Product ${id}`}`,
-      description: product?.description || "Product details",
+      title: `Product Details - ${product.title || `Product ${id}`}`,
+      description: product.description || "Product details",
       url: `https://yourwebsite.com/products/${id}`,
       siteName: "Test Next.js App",
       images: images.map((url) => ({
         url,
         width: 800,
         height: 600,
-        alt: product?.title || "Product",
+        alt: product.title || "Product",
       })),
       locale: "en-US",
       type: "website",
@@ -67,9 +71,16 @@ async function ProductData({ id }: { id: string }) {
   const product = await getProduct(id);
 
   const productImage =
-    Array.isArray(product?.images) && product.images.length > 0
+    Array.isArray(product.images) && product.images.length > 0
       ? product.images[0]
       : null;
+
+  const price = typeof product.price === "number" ? product.price : 0;
+
+  const discount =
+    typeof product.discountPercentage === "number"
+      ? product.discountPercentage
+      : 0;
 
   return (
     <>
@@ -89,10 +100,12 @@ async function ProductData({ id }: { id: string }) {
 
       <div className="p-8">
         <h2 className="text-3xl font-extrabold text-gray-900 mb-2">
-          {product.title}
+          {product.title || "Untitled Product"}
         </h2>
 
-        <p className="text-gray-600 mb-6">{product.description}</p>
+        <p className="text-gray-600 mb-6">
+          {product.description || "No description available."}
+        </p>
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
           <div className="flex gap-3 flex-wrap">
@@ -106,20 +119,20 @@ async function ProductData({ id }: { id: string }) {
           </div>
 
           <div className="flex flex-col sm:items-end gap-1">
-            {product.discountPercentage && product.discountPercentage > 0 && (
+            {discount > 0 && (
               <span className="text-lg text-gray-400 line-through">
-                ${product.price.toFixed(2)}
+                ${price.toFixed(2)}
               </span>
             )}
 
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-bold text-gray-900">
-                ${product.price.toFixed(2)}
+                ${price.toFixed(2)}
               </span>
 
-              {product.discountPercentage && product.discountPercentage > 0 && (
+              {discount > 0 && (
                 <span className="text-lg font-semibold text-green-600 bg-green-50 px-3 py-1 rounded-full">
-                  -{product.discountPercentage}%
+                  -{discount}%
                 </span>
               )}
             </div>
