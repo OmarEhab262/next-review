@@ -68,7 +68,10 @@ export async function generateMetadata({ params }: IProducts) {
 async function ProductData({ id }: { id: string }) {
   const product = await getProduct(id);
 
-  const productImage = Array.isArray(product.images) ? product.images[0] : null;
+  const productImage =
+    Array.isArray(product?.images) && product.images.length > 0
+      ? product.images[0]
+      : null;
 
   return (
     <>
