@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import { IProduct } from "../page";
 import Image from "next/image";
 import Loading from "./loading";
+import { notFound } from "next/navigation";
 
 interface IProducts {
   params: Promise<{
@@ -13,7 +14,7 @@ async function getProduct(id: string): Promise<IProduct> {
   const response = await fetch(`https://dummyjson.com/products/${id}`);
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch product ${id}`);
+    notFound();
   }
 
   const result = await response.json();
