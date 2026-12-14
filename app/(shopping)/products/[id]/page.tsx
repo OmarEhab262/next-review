@@ -39,16 +39,9 @@ export async function generateMetadata({ params }: IProducts) {
   const { id } = await params;
   const product = await getProduct(id);
 
-  const previousImages = Array.isArray(product?.images)
+  const images = Array.isArray(product?.images)
     ? product.images.slice(0, 3)
     : [];
-
-  const openGraphImages = previousImages.map((url) => ({
-    url,
-    width: 800,
-    height: 600,
-    alt: product?.title || "Product image",
-  }));
 
   return {
     title: `Product Details - ${product?.title || `Product ${id}`}`,
@@ -58,7 +51,12 @@ export async function generateMetadata({ params }: IProducts) {
       description: product?.description || "Product details",
       url: `https://yourwebsite.com/products/${id}`,
       siteName: "Test Next.js App",
-      images: openGraphImages,
+      images: images.map((url) => ({
+        url,
+        width: 800,
+        height: 600,
+        alt: product?.title || "Product",
+      })),
       locale: "en-US",
       type: "website",
     },
