@@ -14,6 +14,14 @@ async function getProduct(id: string) {
   const result = await data.json();
   return result as IProduct;
 }
+export async function generateStaticParams() {
+  const data = await fetch("https://dummyjson.com/products?limit=194");
+  const result = await data.json();
+
+  return result.products.map((product: IProduct) => ({
+    id: String(product.id),
+  }));
+}
 
 export async function generateMetadata({ params }: IProducts) {
   const { id } = await params;

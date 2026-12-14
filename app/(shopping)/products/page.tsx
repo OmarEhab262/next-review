@@ -11,7 +11,6 @@ export interface IProduct {
 }
 
 async function getProducts() {
-  "use cache";
   const data = await fetch("https://dummyjson.com/products");
   const result = await data.json();
   console.log("result", result);
